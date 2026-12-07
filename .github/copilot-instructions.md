@@ -2,15 +2,17 @@
 
 ## Project Overview
 
-- This repository is a small React + TypeScript + Vite application for natural deduction exercises in propositional logic.
+- This repository is a small React + TypeScript + Vite application for natural deduction exercises in propositional and first-order logic.
 - For product context, start with [README.md](../README.md).
 - Most behavior lives in a compact set of source files under [src](../src), so agents should prefer targeted local edits over broad rewrites.
 
 ## Where Behavior Lives
 
-- Proof logic and rule application live in [src/proof.ts](../src/proof.ts), [src/rules.ts](../src/rules.ts), [src/formulas.ts](../src/formulas.ts), and [src/sequent.ts](../src/sequent.ts).
+- Proof logic and rule application live in [src/proof.ts](../src/proof.ts), [src/rules.ts](../src/rules.ts), [src/formulas.ts](../src/formulas.ts), [src/terms.ts](../src/terms.ts), and [src/sequent.ts](../src/sequent.ts).
+- First-order formulas are compared up to renaming of bound variables (`Formula.equals`), and `Formula.substitute` renames bound variables to avoid capture.
 - Exercise data and rule constraints live in [src/exercises.ts](../src/exercises.ts).
 - App-level state, modal flows for rule inputs, drawer state, notation handling, and user messages live in [src/App.tsx](../src/App.tsx).
+- The values prefilled in rule inputs are computed from the hypotheses in [src/suggestions.ts](../src/suggestions.ts); `Formula.toText()` gives the readable form used to prefill, insert and copy formulas, and must stay accepted by `FormulaParser.parse`.
 - UI rendering is split across [src/components/ProofTree.tsx](../src/components/ProofTree.tsx), [src/components/RulePanel.tsx](../src/components/RulePanel.tsx), and [src/components/ExerciseList.tsx](../src/components/ExerciseList.tsx).
 - Internationalized UI copy lives in [src/i18n.tsx](../src/i18n.tsx); rule display assets and latex labels live in [src/ruleLabels.ts](../src/ruleLabels.ts).
 - Production path behavior is configured in [vite.config.ts](../vite.config.ts); builds use `/deduction-naturelle/` as the base path.
