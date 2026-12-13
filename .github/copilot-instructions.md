@@ -12,7 +12,7 @@
 - First-order formulas are compared up to renaming of bound variables (`Formula.equals`), and `Formula.substitute` renames bound variables to avoid capture.
 - Exercise data and rule constraints live in [src/exercises.ts](../src/exercises.ts).
 - App-level state, modal flows for rule inputs, drawer state, notation handling, and user messages live in [src/App.tsx](../src/App.tsx).
-- The values prefilled in rule inputs are computed from the hypotheses in [src/suggestions.ts](../src/suggestions.ts); `Formula.toText()` gives the readable form used to prefill, insert and copy formulas, and must stay accepted by `FormulaParser.parse`.
+- Rule inputs start empty (prefilling them from the hypotheses made exercises too easy). `Formula.toText()` gives the readable form used to insert and copy formulas, and must stay accepted by `FormulaParser.parse`.
 - UI rendering is split across [src/components/ProofTree.tsx](../src/components/ProofTree.tsx), [src/components/RulePanel.tsx](../src/components/RulePanel.tsx), and [src/components/ExerciseList.tsx](../src/components/ExerciseList.tsx).
 - Internationalized UI copy lives in [src/i18n.tsx](../src/i18n.tsx); rule display assets and latex labels live in [src/ruleLabels.ts](../src/ruleLabels.ts).
 - Production path behavior is configured in [vite.config.ts](../vite.config.ts); builds use `/deduction-naturelle/` as the base path.

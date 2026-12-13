@@ -108,7 +108,7 @@ export class Term {
   }
 
   // Readable form with few parentheses, accepted back by the parser
-  // (used to prefill and copy formulas).
+  // (used to insert and copy formulas).
   toText(): string {
     return this.render(0, false);
   }

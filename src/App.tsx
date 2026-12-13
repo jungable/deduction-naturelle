@@ -20,7 +20,6 @@ import { SyntaxHelpBadge } from "./components/SyntaxHelpBadge";
 import { Modal } from "./components/Modal";
 import { useLanguage, LanguageSelector } from "./i18n";
 import { NotationRule } from "./notation";
-import { suggestRuleInput } from "./suggestions";
 
 type MessageType = "success" | "error" | "info";
 
@@ -43,9 +42,6 @@ interface ModalConfig {
   variableNames: string[];
   formulaTemplate?: string;
   hint?: string;
-  // The fields were prefilled with a value that can be confirmed as is (it is
-  // then selected, so that typing replaces it).
-  prefillComplete?: boolean;
 }
 
 // Connectives that need parentheses when inserted inside a formula.
@@ -636,11 +632,6 @@ const App: React.FC = () => {
       if (!input) return;
       activeInputNameRef.current = firstName;
       input.focus();
-      if (modalState.prefillComplete) {
-        input.select();
-      } else {
-        input.setSelectionRange(input.value.length, input.value.length);
-      }
     }, 0);
     return () => window.clearTimeout(timeoutId);
   }, [modalState, isRulesDrawerOpen]);
@@ -689,18 +680,10 @@ const App: React.FC = () => {
       const node = proofTree.selectedNode;
       let result: ProofResult;
 
-      // Opens the input fields of the rule, prefilled from the hypotheses.
-      const openRuleInput = (config: Omit<ModalConfig, "prefillComplete">) => {
-        const suggestion = suggestRuleInput(config.action, node.sequent);
-        setPanelModalValues(
-          Object.fromEntries(
-            config.variableNames.map((name, index) => [
-              name,
-              suggestion?.values[index] ?? "",
-            ]),
-          ),
-        );
-        setModalState({ ...config, prefillComplete: suggestion?.complete ?? false });
+      // Opens the input fields of the rule, empty.
+      const openRuleInput = (config: ModalConfig) => {
+        setPanelModalValues({});
+        setModalState(config);
       };
 
       switch (ruleName) {

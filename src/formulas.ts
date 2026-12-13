@@ -740,7 +740,7 @@ export const formulaToLatex = (
 
 /**
  * Renders a formula as readable text (∀x. (P(x) → Q(x))) that the parser
- * accepts back: used to prefill rule inputs and to copy formulas.
+ * accepts back: used to insert and copy formulas.
  */
 export const formulaToText = (formula: Formula): string =>
   renderFormula(formula, TEXT_SYNTAX);
